@@ -8,15 +8,19 @@ MIN_LENGTH = 8
 MAX_LENGTH = 128
 MAX_COUNT = 20
 SYMBOLS = "!@#$%^&*()-_=+[]{};:,.?"
-COMMON_PASSWORDS = {
-    "password", "123456", "12345678", "qwerty", "letmein", "admin", "welcome",
-}
+AMBIGUOUS = "0O1lI"
+COMMON_PASSWORDS = {"password", "123456", "12345678", "qwerty", "letmein", "admin", "welcome"}
 
 
-def generate_password(length: int, use_digits: bool, use_symbols: bool) -> str:
+def generate_password(length: int, use_digits: bool, use_symbols: bool, avoid_ambiguous: bool) -> str:
     groups = [string.ascii_lowercase, string.ascii_uppercase]
     if use_digits:
         groups.append(string.digits)
+    if avoid_ambiguous:
+        groups = [
+            "".join(char for char in group if char not in AMBIGUOUS)
+            for group in groups
+        ]
     if use_symbols:
         groups.append(SYMBOLS)
 
@@ -68,6 +72,7 @@ def main() -> None:
         help=f"How many passwords to generate, 1-{MAX_COUNT} (default 1)",
     )
     generate.add_argument("--no-digits", action="store_true", help="Do not use digits")
+    generate.add_argument("--no-ambiguous", action="store_true", help="Do not use look-alike characters (0 O 1 l I)")
     generate.add_argument("--no-symbols", action="store_true", help="Do not use symbols")
 
     subparsers.add_parser("check", help="Check the strength of a password")
@@ -80,7 +85,14 @@ def main() -> None:
         if not 1 <= args.count <= MAX_COUNT:
             parser.error(f"count must be between 1 and {MAX_COUNT}")
         for _ in range(args.count):
-            print(generate_password(args.length, not args.no_digits, not args.no_symbols))
+            print(
+                generate_password(
+                    args.length,
+                    not args.no_digits,
+                    not args.no_symbols,
+                    args.no_ambiguous,
+                )
+            )
     else:
         password = getpass.getpass("Password (input is hidden): ")
         if not password:

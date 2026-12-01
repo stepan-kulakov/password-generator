@@ -10,6 +10,7 @@ A command-line tool written in Python that generates strong random passwords and
 - Uses the `secrets` module, which is designed for security
 - Checks password strength: Weak, Medium or Strong
 - The password to check is typed hidden, so it is not shown on screen or saved in the command history
+- Optional mode without look-alike characters (0 O 1 l I)
 
 ## Requirements
 
@@ -38,6 +39,12 @@ Generate three passwords of 24 characters without symbols:
 python passgen.py generate -l 24 -c 3 --no-symbols
 ```
 
+Generate passwords without look-alike characters:
+
+```
+python passgen.py generate -l 20 --no-ambiguous
+```
+
 Check the strength of a password (the input is hidden):
 
 ```
@@ -52,6 +59,7 @@ python passgen.py check
 | `-c`, `--count` | How many passwords, 1-20 (default 1) |
 | `--no-digits` | Do not use digits |
 | `--no-symbols` | Do not use symbols |
+| `--no-ambiguous` | Do not use look-alike characters (0 O 1 l I) |
 
 ## Example
 
