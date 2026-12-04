@@ -91,3 +91,18 @@ passgen.py: error: length must be between 8 and 128
 - Reading hidden input with `getpass`
 - Input validation and clear error messages
 - Working with Git and GitHub
+
+## Tests
+
+Install the test dependency and run the tests:
+
+```
+pip install -r requirements-dev.txt
+python -m pytest
+```
+
+The tests cover:
+
+- password length and character groups (digits, symbols, look-alike characters)
+- the strength rating, including the boundaries between Weak, Medium and Strong
+- the command line: password count and length, input validation, and the `check` command with a mocked hidden input
