@@ -1,5 +1,7 @@
 # password-generator
 
+![Tests](https://github.com/stepan-kulakov/password-generator/actions/workflows/tests.yml/badge.svg)
+
 A command-line tool written in Python that generates strong random passwords and checks how strong a password is. It uses only the standard library.
 
 ## Features
